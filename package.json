@@ -1,0 +1,28 @@
+{
+  "name": "chibi-doctor",
+  "productName": "Chibi Doctor",
+  "version": "1.0.0",
+  "description": "Desktop companion: a customizable Chibi Doctor typing on a MacBook-style keyboard",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac dmg"
+  },
+  "dependencies": { "uiohook-napi": "^1.5.4" },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "com.example.chibidoctor",
+    "productName": "Chibi Doctor",
+    "files": ["main.js", "preload.js", "index.html", "package.json"],
+    "asarUnpack": ["**/node_modules/uiohook-napi/**"],
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }],
+      "identity": null,
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSInputMonitoringUsageDescription": "Chibi Doctor reacts to your typing and mouse movement."
+      }
+    }
+  }
+}
